@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Hotel Management System</title>
+        <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+       
+    </head>
+    <body>
+        <nav>
+          <div style="background-color: #1a252c; padding: 15px; text-align: center; font-family: Arial, sans-serif;">
+   
+                <a href="/" style="color: white; margin: 0 15px; font-weight: bold;">Home</a> 
+                <a href="/rooms" style="color: white; margin: 0 15px; font-weight: bold;">Rooms</a>
+                <a href="/restaurant" style="color: white; margin: 0 15px; font-weight: bold;">Restaurant</a>
+                <a href="/services" style="color: white; margin: 0 15px; font-weight: bold;">Services</a>
+                <a href="/about" style="color: white; margin: 0 15px; font-weight: bold;">About</a>  
+                <a href="/contact" style="color: white; margin: 0 15px; font-weight: bold;">Contact Us</a>
+                <a href="/reviews" style="color: white; margin: 0 15px; font-weight: bold;">Reviews</a>
+                <a href="/booking" style="color: white; margin: 0 15px; font-weight: bold;">Booking</a>
+                <a href="/login" style="color: white; margin: 0 15px; font-weight: bold;">Login</a>
+            </div>
+
+        </nav>
+        {% block content %}
+        {% endblock %}
+    </body>
+</html>
+        

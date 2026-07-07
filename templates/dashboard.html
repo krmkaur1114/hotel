@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome back, {{ session['user'] }}You have successfully logged into the Hotel Management System.</p>
+    
+    <hr>
+    <h2>Quick Management Links:</h2>
+    <ul>
+        <li>View Active Room Bookings</li>
+        <li>Check Guest Registry</li>
+        <li>Housekeeping Status</li>
+    </ul>
+    <p><a href="/logout"> Click here to Logout</a></p>
+    
+    
+{% endblock %}

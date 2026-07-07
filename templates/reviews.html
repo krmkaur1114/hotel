@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .review-container { max-width: 800px; margin: 40px auto; padding: 20px;}
+    .review-form { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 40px; }
+    .review-card { background: #f8f9fa; border-left: 5px solid #d12626; padding: 15px; margin-bottom: 15px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .stars { color: #ffc107; font-size: 18px;}
+    .btn-submit { background-color: #2b1c3c; color:white;padding: 10px 20px; font-weight: bold;cursor: pointer; }
+    
+</style>
+
+<div class="review-container">
+    <h1 style="text-align: center; color: #2b1c3c;">Guest Ratings & Reviews</h1>
+   
+    <div class="review-form">
+        <h3>Write a Review</h3>
+        <form method="POST" action="/reviews">
+            <label><b>Your Name</b></label><br>
+            <input type="text" name="reviewer_name" required style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;"><br>
+
+            <label><b>Rating</b></label><br>
+            <select name="rating" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;">
+                <option value="5">⭐⭐⭐⭐⭐ (5/5 - Excellent)</option>
+                <option value="4">⭐⭐⭐⭐ (4/5 - Very Good)</option>
+                <option value="3">⭐⭐⭐ (3/5 - Average)</option>
+                <option value="2">⭐⭐ (2/5 - Poor)</option>
+                <option value="1">⭐ (1/5 - Terrible)</option>
+            </select><br>
+
+            <label><b>Your Review</b></label><br>
+            <textarea name="comments" rows="4" required style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 15px;" placeholder="Share your experience with us..."></textarea><br>
+
+            <button type="submit" class="btn-submit">Submit Review</button>
+        </form>
+    </div>
+
+    <h3>Recent Guest Reviews</h3>
+    <hr>
+    
+    <!-- Review 1 -->
+    <div class="review-card">
+        <div style="display: flex; justify-content: space-between;">
+            <b>Gurbaksh Singh</b>
+            <span class="stars">⭐⭐⭐⭐⭐</span>
+        </div>
+        <p style="color: #555; margin-top: 8px; font-size: 14px;">"Excellent service and extremely luxury rooms. The staff at Radisson Phagwara was very polite and helpful. Highly recommended!"</p>
+    </div>
+
+    <!-- Review 2 -->
+    <div class="review-card">
+        <div style="display: flex; justify-content: space-between;">
+            <b>Karan Verma</b>
+            <span class="stars">⭐⭐⭐⭐</span>
+        </div>
+        <p style="color: #555; margin-top: 8px; font-size: 14px;">"The dining and restaurant experience was awesome. Great food and ambiance. Rooms were clean and tidy."</p>
+    </div>
+</div>
+{% endblock %}

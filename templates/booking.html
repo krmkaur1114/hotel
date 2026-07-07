@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Room Booking Form</h2>
+
+<form>
+<label>Full Name</label><br>
+<input type="text" name="name"><br><br>
+
+<label>Email</label><br>
+<input type="email" name="email"><br><br>
+
+<label>Phone Number</label><br>
+<input type="tel" name="phone"><br><br>
+
+<label>Check-In Date</label><br>
+<input type="date" name="checkin"><br><br>
+
+<label>Check-Out Date</label><br>
+<input type="date" name="checkout"><br><br>
+
+<label>Room Type</label><br>
+
+<select name="room">
+
+<option>Standard Room</option>
+<option>Superior Room</option>
+<option>Deluxe Room</option>
+<option>Suite Room</option>
+
+</select>
+
+<br><br>
+
+<label>Number of Guests</label><br>
+
+<input type="number" name="guests">
+
+<br><br>
+<input type="submit" value="Book Now">
+</form>
+{% endblock %}
