@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:#f5f7fb;
+            color:#333;
+            padding:60px 40px;
+            margin-top: -70px;
+        }
+
+        h1{
+            text-align:center;
+            font-size:34px;
+            color:#15202b;
+            margin-bottom:15px;
+            margin-top: 60px;
+
+        }
+
+        .intro{
+            max-width:850px;
+            margin:0 auto 50px;
+            text-align:center;
+            color:#666;
+            line-height:1.8;
+            font-size:16px;
+        }
+
+        h2{
+            text-align:center;
+            font-size:30px;
+            color:#15202b;
+            margin-bottom:35px;
+        }
+
+        /* ================= HIGHLIGHT CARDS ================= */
+
+        .highlights{
+            display:grid;
+            grid-template-columns:repeat(3,300px);
+            justify-content:center;
+            gap:70px;
+            margin-bottom:70px;
+        }
+
+        .card{
+            background:#fff;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            display:block;
+            transition:transform 0.5s;
+        }
+
+        .card:hover img{
+            transform:scale(1.08);
+        }
+
+        .card-text{
+            padding:20px;
+            text-align:center;
+        }
+
+        .card-text h3{
+            font-size:20px;
+            color:#15202b;
+            margin-bottom:8px;
+        }
+
+        .card-text p{
+            color:#666;
+            font-size:14px;
+        }
+
+        /* ================= SERVICES GRID ================= */
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,350px);
+            justify-content:center;
+            gap:30px;
+        }
+
+        .category{
+            background:#fff;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.06);
+        }
+
+        .category h3{
+            border-bottom:2px solid #e63946;
+            padding-bottom:10px;
+            margin-bottom:16px;
+            font-size:18px;
+            color:#15202b;
+        }
+
+        .category ul{
+            list-style:none;
+        }
+
+        .category li{
+            margin-bottom:10px;
+            font-size:14px;
+            font-weight:600;
+            color:#444;
+            position:relative;
+            padding-left:18px;
+        }
+
+        .category li::before{
+            content:"•";
+            color:#e63946;
+            position:absolute;
+            left:0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:900px){
+
+            body{
+                padding:40px 20px;
+            }
+
+            .highlights{
+                grid-template-columns:repeat(3, minmax(150px,1fr));
+                gap:15px;
+            }
+
+            .card img{
+                height:140px;
+            }
+
+            .grid{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .highlights{
+                grid-template-columns:1fr;
+            }
+
+            .card{
+                max-width:300px;
+                margin:auto;
+            }
+
+            .card img{
+                height:180px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>Enjoy a memorable stay in Phagwara with our thoughtful hotel services</h1>
+
+<p class="intro">
+    Discover our thoughtful hotel services at Radisson Hotel Phagwara.
+    Savor authentic, local cuisine and enjoy all-day dining at our on-site
+    restaurant. Take an afternoon break with a cup of tea or a hot drink
+    at our tea lounge and pastry shop. Host the perfect destination wedding
+    and other exclusive events at our elegant banquet hall or unwind in the spa.
+    Our laundry and dry cleaning services, on-site parking, and 24-hour room
+    service ensure a comfortable stay in Phagwara.
+</p>
+
+<h2>Highlighted Services</h2>
+
+<div class="highlights">
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='image/spa.jpg') }}" alt="Spa">
+
+        <div class="card-text">
+            <h3>Spa</h3>
+            <p>Open daily from 8 am – 8 pm.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='image/gym.jpg') }}" alt="Fitness Center">
+
+        <div class="card-text">
+            <h3>Fitness Center</h3>
+            <p>Open 24 hours.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="{{ url_for('static', filename='image/pool.jpg') }}" alt="Swimming Pool">
+
+        <div class="card-text">
+            <h3>Swimming Pool</h3>
+            <p>Open daily from 6 am – 8 pm.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="grid">
+
+    {% for category, items in services.items() %}
+        <div class="category">
+            <h3>{{ category }}</h3>
+
+            <ul>
+                {% for item in items %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

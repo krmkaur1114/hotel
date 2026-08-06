@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="offers-hero">
+    <h1>Special Offers</h1>
+    <p>Exclusive deals and packages crafted for your perfect stay at Radisson Hotel Phagwara.</p>
+</section>
+
+<section class="offers-page">
+
+    <div class="offers-grid">
+
+        <div class="offer-card">
+            <div class="offer-badge">Best Value</div>
+            <img src="{{ url_for('static', filename='image/deluxe.jpg') }}" alt="Early Bird Offer">
+            <div class="offer-content">
+                <h3>Early Bird Discount</h3>
+                <p>Book 30 days in advance and save up to 25% on your stay, breakfast included.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹4,320</span>
+                    <span class="new-price">₹3,240 / night</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+        
+        <div class="offer-card">
+            <div class="offer-badge">Dining</div>
+            <img src="{{ url_for('static', filename='image/restaurant.jpg') }}" alt="Dine & Stay">
+            <div class="offer-content">
+                <h3>Dine & Stay Package</h3>
+                <p>Includes a complimentary 3-course dinner for two at our fine dining restaurant.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹5,200</span>
+                    <span class="new-price">₹4,199 / night</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-badge">Long Stay</div>
+            <img src="{{ url_for('static', filename='image/singlebeds.jpg') }}" alt="Extended Stay Offer">
+            <div class="offer-content">
+                <h3>Extended Stay Offer</h3>
+                <p>Stay 5 nights or more and get one night absolutely free, plus daily housekeeping.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹16,200</span>
+                    <span class="new-price">₹12,999 / 5 nights</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+
+
+        <div class="offer-card">
+            <div class="offer-badge">Special Moments</div>
+            <img src="{{ url_for('static', filename='image/sparoom.jpg') }}" alt="Weekend Getaway">
+            <div class="offer-content">
+                <h3>Weekend Getaway</h3>
+                <p>Enjoy a relaxing 2-night weekend package with candlelight dinner and spa access.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹8,500</span>
+                    <span class="new-price">₹6,999 / package</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-badge">Family</div>
+            <img src="{{ url_for('static', filename='image/pool.jpg') }}" alt="Family Package">
+            <div class="offer-content">
+                <h3>Family Fun Package</h3>
+                <p>Kids stay free! Includes buffet breakfast and complimentary pool access for the family.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹5,600</span>
+                    <span class="new-price">₹4,499 / night</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+
+        <div class="offer-card">
+            <div class="offer-badge">Business</div>
+            <img src="{{ url_for('static', filename='image/lobby.jpg') }}" alt="Business Traveler Deal">
+            <div class="offer-content">
+                <h3>Business Traveler Deal</h3>
+                <p>Fast Wi-Fi, express check-in, and a dedicated workspace for corporate stays.</p>
+                <div class="offer-price">
+                    <span class="old-price">₹4,800</span>
+                    <span class="new-price">₹3,899 / night</span>
+                </div>
+                <a href="/booking" class="offer-btn">Book This Offer</a>
+            </div>
+        </div>
+
+    <div class="offers-cta">
+        <h2>Can't find what you're looking for?</h2>
+        <p>Contact our reservations team for a custom package tailored to your needs.</p>
+        <a href="/contact" class="btn-book">Contact Us</a>
+    </div>
+
+</section>
+
+{% endblock %}

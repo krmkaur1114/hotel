@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="about-container">
+
+    <div class="hero about-hero" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('{{ url_for('static', filename='image/pool.jpg') }}') no-repeat center center/cover;">
+        <div class="hero-content" style="padding: 90px 20px; text-align: center; color: white; width: 100%;">
+            <h1>Welcome to Radisson Hotel Phagwara</h1>
+            <p>
+                Experience luxury, comfort, and exceptional hospitality at one of
+                Punjab's finest hotels. Whether you're traveling for business,
+                leisure, or celebrating a special occasion, we are committed to
+                making your stay unforgettable.
+            </p>
+        </div>
+    </div>
+
+    <h2 class="section-title">About Our Hotel</h2>
+    <p class="about-text">
+        Radisson Hotel Phagwara is strategically located on the Grand Trunk
+        Road, providing easy access to major cities, business hubs,
+        and tourist attractions. Our elegant rooms, premium dining,
+        luxurious banquet halls, and world-class services ensure a memorable
+        experience for every guest.
+    </p>
+
+    <div class="features">
+        <div class="card">
+            <h3> Luxury Rooms</h3>
+            <p>Modern rooms with premium comfort, Wi-Fi, and elegant interiors.</p>
+        </div>
+
+        <div class="card">
+            <h3> Wedding Banquets</h3>
+            <p>Spacious banquet halls perfect for weddings and celebrations.</p>
+        </div>
+
+        <div class="about-card card">
+            <h3> Fine Dining</h3>
+            <p>Enjoy delicious multi-cuisine dishes prepared by expert chefs.</p>
+        </div>
+
+        <div class="card">
+            <h3> 24/7 Service</h3>
+            <p>Round-the-clock room service and dedicated guest support.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <ul>
+            <li>⭐ Elegant and spacious luxury accommodations</li>
+            <li>⭐ Premium wedding and corporate event venues</li>
+            <li>⭐ Free High-Speed Wi-Fi</li>
+            <li>⭐ Multi-Cuisine Restaurant & Café</li>
+            <li>⭐ Professional and Friendly Staff</li>
+            <li>⭐ Secure Parking Facility</li>
+            <li>⭐ Convenient location on NH-44, Phagwara</li>
+        </ul>
+    </div>
+
+    <div class="contact">
+        <h2 class="section-title">Visit Us</h2>
+        <p><strong>Address:</strong> G.T. Road (NH-44), Phagwara, Punjab, India</p>
+        <p><strong> Phone:</strong> +91 182 453 5555</p>
+        <p><strong> Email:</strong> info@radissonphagwara.com</p>
+        <a href="/booking" class="btn-book">
+            Book Your Stay
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Radisson Hotel Phagwara | All Rights Reserved</p>
+</footer>
+
+{% endblock %}

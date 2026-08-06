@@ -1,28 +1,243 @@
+<!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>Hotel Management System</title>
-        <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
-       
-    </head>
-    <body>
-        <nav>
-          <div style="background-color: #1a252c; padding: 15px; text-align: center; font-family: Arial, sans-serif;">
-   
-                <a href="/" style="color: white; margin: 0 15px; font-weight: bold;">Home</a> 
-                <a href="/rooms" style="color: white; margin: 0 15px; font-weight: bold;">Rooms</a>
-                <a href="/restaurant" style="color: white; margin: 0 15px; font-weight: bold;">Restaurant</a>
-                <a href="/services" style="color: white; margin: 0 15px; font-weight: bold;">Services</a>
-                <a href="/about" style="color: white; margin: 0 15px; font-weight: bold;">About</a>  
-                <a href="/contact" style="color: white; margin: 0 15px; font-weight: bold;">Contact Us</a>
-                <a href="/reviews" style="color: white; margin: 0 15px; font-weight: bold;">Reviews</a>
-                <a href="/booking" style="color: white; margin: 0 15px; font-weight: bold;">Booking</a>
-                <a href="/login" style="color: white; margin: 0 15px; font-weight: bold;">Login</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .profile-icon{
+            width:36px !important;
+            height:36px !important;
+            border-radius:50% !important;
+            background: #242424 !important;
+            display:flex !important;
+            align-items:center;
+            justify-content:center;
+            text-decoration:none !important;
+            transition:0.3s;
+            overflow:hidden;
+            border: none; 
+            cursor: pointer;
+        }
+
+        .profile-icon:hover{
+            background:#ddd !important;
+        }
+
+        .profile-icon::after{
+            display:none !important;
+        }
+
+        .profile-icon svg{
+            width:22px;
+            height:22px;
+            fill:#9a9a9a;
+        }
+
+        .profile-icon.admin-active{
+            background:#15202b !important;
+            color:#fff !important;
+            font-weight:700;
+            font-size:16px;
+        }
+
+        /* Positioning container for relative context alignment */
+        .profile-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Hidden by default dropdown menu card */
+        .profile-menu-box {
+            display: none; 
+            position: absolute;
+            right: 0;
+            top: 45px; 
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            border: 1px solid #eaeaea;
+            z-index: 9999; 
+            overflow: hidden;
+            padding: 5px 0;
+            text-align: left;
+        }
+
+        /* Display dynamic utility handle wrapper class toggle */
+        .profile-menu-box.active-menu {
+            display: block;
+        }
+
+        .user-email-display {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #666666;
+            font-weight: 500;
+            word-break: break-all;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-divider {
+            border: 0;
+            border-top: 1px solid #eeeeee;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 12px 16px;
+            color: #242424 !important;
+            text-decoration: none;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            transition: background 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #f5f7fb;
+        }
+
+        .logout-btn-item {
+            color: #e63946 !important;
+        }
+
+        .logout-btn-item:hover {
+            background-color: #ffeef0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <div class="logo">
+            Radisson <span>Hotel</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/restaurant">Restaurant</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/reviews">Reviews</a></li>
+            <li><a href="/register">Register</a></li>
+            <li>
+                {% if session.get('user') %}
+                    <div class="profile-dropdown-container">
+                        <button class="profile-icon admin-active" title="My Profile" onclick="toggleProfileMenu(event)">
+                            {{ session['user'][0]|upper }}
+                        </button>
+                        <div class="profile-menu-box" id="profileDropdownMenu">
+                            <div class="user-email-display">{{ session['user'] }}</div>
+                            <hr class="menu-divider">
+                            <a href="{{ url_for('my_bookings') }}" class="menu-item">My Bookings</a>
+                            <hr class="menu-divider">
+                            <a href="/logout" class="menu-item logout-btn-item">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="/login" class="profile-icon" title="User Login">
+                        <svg viewBox="0 0 24 24" xmlns="http://w3.org">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8v1H4v-1z"/>
+                        </svg>
+                    </a>
+                {% endif %}
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ================= MEGA MENU ================= -->
+    <div class="mega-menu" id="megaMenu">
+        <div class="mega-close" id="megaClose">✕</div>
+
+        <div class="mega-content">
+            <div class="mega-col">
+                <h4>Explore</h4>
+                <a href="/">Home</a>
+                <a href="/rooms">Rooms</a>
+                <a href="/restaurant">Restaurant</a>
+                <a href="/about">About Us</a>
+                <a href="/gallery">Gallery</a>
             </div>
 
-        </nav>
-        {% block content %}
-        {% endblock %}
-    </body>
+            <div class="mega-col">
+                <h4>Booking</h4>
+                <a href="/booking">Book a Room</a>
+                <a href="/restaurant">Table Reservation</a>
+                <a href="/offers">Special Offers</a>
+                <a href="/reviews">Guest Reviews</a>
+            </div>
+
+            <div class="mega-col">
+                <h4>Guest Services</h4>
+                <a href="/contact">Contact Us</a>
+                <a href="/faq">FAQ</a>
+                <a href="/login">Login</a>
+            </div>
+
+            <div class="mega-col">
+                <h4>Follow Us</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+
+        <div class="mega-bottom">
+            <h4>Hot Destinations</h4>
+            <div class="mega-tags">
+                <span>Amsterdam</span><span>Bangkok</span><span>Dubai</span><span>London</span><span>New Delhi</span><span>Paris</span><span>Sydney</span><span>Toronto</span><span>Singapore</span><span>Mumbai</span><span>Goa</span><span>Jaipur</span><span>Shimla</span><span>Chandigarh</span><span>Phagwara</span><span>Amritsar</span><span>Manali</span><span>Bengaluru</span><span>Hyderabad</span><span>Kolkata</span><span>Jalandhar</span><span>Ludhiana</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE CONTENT ================= -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- ================= JS ================= -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const megaMenu = document.getElementById('megaMenu');
+        const megaClose = document.getElementById('megaClose');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', function(){
+            if(window.innerWidth <= 992){
+                navLinks.classList.toggle('active');
+            } else {
+                megaMenu.classList.add('active');
+            }
+        });
+
+        megaClose.addEventListener('click', function(){
+            megaMenu.classList.remove('active');
+        });
+
+
+        function toggleProfileMenu(event) {
+            event.stopPropagation(); 
+            const menu = document.getElementById("profileDropdownMenu");
+            if (menu) {
+                menu.classList.toggle("active-menu");
+            }
+        }
+
+        window.onclick = function(event) {
+            const menu = document.getElementById("profileDropdownMenu");
+            if (menu && menu.classList.contains("active-menu")) {
+                menu.classList.remove("active-menu");
+            }
+        }
+    </script>
+
+</body>
 </html>
-        

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="my-bookings-container">
+
+    <h2 class="my-bookings-title">My Bookings</h2>
+
+    {% if my_bookings %}
+
+        {% for b in my_bookings %}
+
+        <div class="booking-card">
+
+            <div class="booking-row">
+                <span class="label">Room</span>
+                <span class="value">{{ b.room }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Check In</span>
+                <span class="value">{{ b.checkin }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Check Out</span>
+                <span class="value">{{ b.checkout }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Guests</span>
+                <span class="value">{{ b.guests }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Nights</span>
+                <span class="value">{{ b.nights }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Price / Night</span>
+                <span class="value">₹{{ b.price_per_night }}</span>
+            </div>
+
+            <div class="booking-row">
+                <span class="label">Bill</span>
+                <span class="value">₹{{ b.bill }}</span>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="total-box">
+            Grand Total : ₹{{ grand_total }}
+        </div>
+
+    {% else %}
+
+        <div class="booking-card" style="text-align:center;">
+            <h3>No Bookings Found</h3>
+            <br>
+            <a href="{{ url_for('rooms') }}" class="submit-btn">Book a Room</a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

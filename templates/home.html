@@ -1,13 +1,214 @@
 {% extends "base.html" %}
 {% block content %}
-<div style="text-align: center">
-   <h2>Welcome to Radisson Hotel</h2>
 
-<br><br>
+<section class="hero">
 
-<a href="/booking">
-    <button>Book Now</button>
-</a>
+    <div class="hero-left">
+        <img src="{{ url_for('static', filename='image/radisson.jpg') }}" 
+            alt="">
+    </div>
+
+    <div class="hero-center">
+        <img src="{{ url_for('static', filename='image/lobby.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='image/restaurant.jpg') }}" alt="">
+    </div>
+
+    <div class="hero-right">
+        <h1>Welcome to Radisson Hotel</h1>
+
+        <p>
+            Your perfect destination for comfort, relaxation,
+            and memorable stays.
+        </p>
+
+        <p class="address">
+             Banga Road, Phagwara, Punjab
+        </p>
+            
+         <a href="/reviews" class="rating">
+        ⭐⭐⭐⭐⭐ <span class="review-count">(124 reviews)</span>
+        </a>
+        
+        <div class="price-box">
+            <h2>From ₹3,240 / night</h2>
+            <p>Lowest rate for next 60 days</p>
+        </div>
+    </div>
+
+</section>
+
+
+<div class="tabs">
+    <a href="#overview-section">Overview</a>
+    <a href="/facilities">Facilities</a>
+    <a href="/offers">Special Offers</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/location">Location</a>
+    <a href="/booking">Book Now</a>
+    <a href="{{ url_for('admin') }}" class="Admin-login">
+        Admin Login
+    </a>
 
 </div>
+
+<section id="overview-section" class="hotel-overview-gallery">
+
+    <h2>Hotel Overview</h2>
+
+    <div class="overview-images">
+        <img src="{{ url_for('static', filename='image/deluxe.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='image/lobby.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='image/bathroom.jpg') }}" alt="">
+    </div>
+
+</section>
+
+<section class="overview">
+
+    <div class="overview-left">
+
+        <h2>
+            Experience a relaxing and luxurious stay surrounded by lush
+            greenery and world-class hospitality at our beautiful hotel
+            in Phagwara.
+        </h2>
+
+        <p>
+            Wake up to breathtaking green landscapes and enjoy a peaceful,
+            comfortable stay near the heart of the city. Our elegant rooms,
+            exceptional dining experiences, and premium amenities are designed
+            to make every moment unforgettable.Relax by the swimming pool, 
+            celebrate special occasions in our grand banquet hall, or indulge
+            in delicious cuisines at our fine dining restaurant.          
+        </p>
+
+        <div class="feature-cards">
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='image/pool.jpg') }}" alt="">
+                <h3>Swimming Pool</h3>
+                <a href="{{ url_for('about') }}" class="card-btn">LEARN MORE</a>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='image/ground.jpg') }}" alt="">
+                <h3>Banquet Hall</h3>
+                <a href="{{ url_for('about') }}" class="card-btn">LEARN MORE</a>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='image/restaurant.jpg') }}" alt="">
+                <h3>Fine Dining</h3>
+                <a href="{{ url_for('about') }}" class="card-btn">LEARN MORE</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="overview-right">
+
+        <h2>Featured Services</h2>
+
+        <div class="service-box">✓ Free Wi-Fi</div>
+        <div class="service-box">✓ Breakfast Buffet</div>
+        <div class="service-box">✓ Swimming Pool</div>
+        <div class="service-box">✓ 24/7 Room Service</div>
+        <div class="service-box">✓ Banquet Hall</div>
+        <a href="{{ url_for('about') }}" class="see-btn">SEE MORE</a>
+
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="destinations">
+        <h3>Hot Destinations</h3>
+
+        <span>Amsterdam</span>
+        <span>Bangkok</span>
+        <span>Dubai</span>
+        <span>London</span>
+        <span>New Delhi</span>
+        <span>Paris</span>
+        <span>Sydney</span>
+        <span>Toronto</span>
+        <span>Singapore</span>
+        <span>Mumbai</span>
+        <span>Goa</span>
+        <span>Jaipur</span>
+        <span>Shimla</span>
+        <span>Chandigarh</span>
+        <span>Phagwara</span>
+        <span>Amritsar</span>
+        <span>Manali</span>
+        <span>Bengaluru</span>
+        <span>Hyderabad</span>
+        <span>Kolkata</span>
+        <span>Jalandhar</span>
+        <span>Ludhiana</span>
+        <span>Amritsar</span>
+        <span>Chandigarh</span>
+    </div>
+
+    <div class="footer-grid">
+
+        <div>
+            <h4>Quick Links</h4>
+            <p>Radisson Rewards</p>
+            <p>Blog</p>
+            <p>Destinations</p>
+            <p>Hotels App</p>
+            <p>Health & Safety</p>
+            <p>Special Offers</p>
+            <p>Gift Cards</p>
+            <p>Travel Guides</p>
+        </div>
+
+        <div>
+            <h4>Travel Professionals</h4>
+            <p>Partners</p>
+            <p>Travel Agents</p>
+            <p>Group Bookings</p>
+            <p>Corporate Events</p>
+            <p>Meeting Packages</p>
+            <p>Conference Services</p>
+        </div>
+
+        <div>
+            <h4>Corporate</h4>
+            <p>Radisson Hotel Group</p>
+            <p>Media</p>
+            <p>Careers</p>
+            <p>Procurement</p>
+            <p>Investors</p>
+            <p>Responsible Business</p>
+        </div>
+
+        <div>
+            <h4>Legal</h4>
+            <p>Privacy Center</p>
+            <p>Legal Notice</p>
+            <p>Terms & Conditions</p>
+        </div>
+
+        <div>
+            <h4>Help</h4>
+            <p>Contact</p>
+            <p>FAQ</p>
+            <p>Support Center</p>
+            <p>Cancellation Policy</p>
+            <p>Sitemap</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2025 Radisson Hotel Phagwara. All Rights Reserved.
+    </div>
+
+</footer>
+
 {% endblock %}

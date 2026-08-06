@@ -1,19 +1,53 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block content %}
-<h2>Admin Login</h2>
+<section class="login-page">
 
-{% if error %}
-    <p style="color: red;"><b>Error:</b> {{ error }}</p>
-{% endif %}
+    <div class="login-card">
 
-<form method="POST" action="/login">
-    <label>Username:</label>
-    <input type="text" name="username" placeholder="Username" required><br><br>
-    
-    <label>Password:</label>
-    <input type="password" name="password" placeholder="Password" required><br><br>
-    
-    <button type="submit">Login</button>
-</form>
+        {% with messages = get_flashed_messages(category_filter=["error"]) %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div style="background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-weight: 600; font-size: 14px;">
+                         {{ msg }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1>User Login</h1>
+        <p>Login to your account</p>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password">
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    <span>Remember me</span>
+                </label>
+                <a href="/forgot-password" class="forgot-pass">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn">Login</button>
+
+        </form>
+     
+         <div class="form-footer">
+            <p>Don't have an account? <a href="{{ url_for('register') }}" class="Register">Create Account</a></p>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}

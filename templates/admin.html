@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.login-page{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(21,32,43,0.75),rgba(21,32,43,0.75)),
+    url("/static/image/pool.jpg");
+    background-size:cover;
+    background-position:center;
+    padding:40px;
+}
+
+.login-card{
+
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.25);
+    text-align:center;
+
+}
+
+.login-card h2{
+
+    font-size:36px;
+    color:#15202b;
+    margin-bottom:10px;
+    font-family:Georgia,serif;
+
+}
+
+.login-card .subtitle{
+
+    color:#666;
+    margin-bottom:30px;
+    font-size:16px;
+
+}
+.error-box{
+
+    background:#ffe5e5;
+    color:#c1121f;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+
+}
+
+.input-group{
+
+    text-align:left;
+    margin-bottom:20px;
+
+}
+
+.input-group label{
+
+    font-weight:600;
+    color:#333;
+    display:block;
+    margin-bottom:8px;
+
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#e63946;
+    box-shadow:0 0 8px rgba(230,57,70,0.2);
+
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    background:#e63946;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#c1121f;
+
+}
+.hotel-logo{
+
+    font-size:28px;
+    font-family:"Segoe UI", Arial, sans-serif;
+    font-style:normal;
+    color:#15202b;
+    margin-bottom:20px;
+    font-weight:bold; 
+}
+
+.footer-text{
+
+    margin-top:25px;
+    color:#777;
+    font-size:14px;
+
+}
+</style>
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="hotel-logo">
+            Radisson Hotel Management
+        </div>
+
+        <h2>Admin Login</h2>
+
+        <p class="subtitle">
+            Welcome back! Login to manage hotel operations.
+        </p>
+
+        {% if error %}
+
+        <div class="error-box">
+            <b>Error:</b> {{ error }}
+        </div>
+
+        {% endif %}
+
+        <form method="POST" action="/admin">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input 
+                type="text" 
+                name="username" 
+                placeholder="Enter username"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input 
+                type="password" 
+                name="password" 
+                placeholder="Enter password"
+                required>
+
+            </div>
+
+           <button class="login-btn" type="submit">
+                Login Dashboard
+            </button>
+
+        </form>
+
+        <p class="footer-text">
+            Secure Admin Access • Radisson Hotel
+        </p>
+    </div>
+</div>
+{% endblock %}

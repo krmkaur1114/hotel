@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <div class="contact-header">
+        <h1>Contact Us</h1>
+        <p>
+            We would love to hear from you. Get in touch with Radisson Hotel Phagwara
+            for reservations, queries, and assistance.
+        </p>
+    </div>
+
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>Hotel Information</h2>
+
+            <p> <strong>Hotel:</strong> Radisson Hotel Phagwara</p>
+
+            <p> <strong>Address:</strong> Banga Rd, Phagwara, Punjab 144401</p>
+
+            <p> <strong>Phone:</strong> +91 182 453 5555</p>
+
+            <p> <strong>Email:</strong> info@radissonphagwara.com</p>
+
+        </div>
+
+
+        <div class="contact-form">
+
+            <h2>Send Message</h2>
+
+            <form method="POST" action="{{ url_for('contact') }}">
+
+                <label>Your Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+
+
+                <label>Your Email</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+
+                <label>Your Message</label>
+                <textarea name="message" rows="5" placeholder="Write your message" required></textarea>
+
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="restaurant-container">
+
+    <h1>Tavolo Mondo Restaurant</h1>
+
+    <div class="restaurant-info">
+        <p><strong>Cuisine:</strong> Authentic Indian, Pan-Asian & Modern Continental</p>
+        <p><strong>Hours:</strong> 7:30 AM - 11:30 PM</p>
+    </div>
+
+    <hr>
+
+    <div class="restaurant-page">
+
+        <div class="restaurant-content">
+
+            <h2 class="menu-title">Our Special Menu</h2>
+
+            <div class="menu-box">
+                <h3 class="veg-heading"> VEG MENU</h3>
+                <ul>
+                    <li>Amritsari Kulcha with Chole</li>
+                    <li>Paneer Tikka Butter Masala</li>
+                    <li>Continental Breakfast Platter</li>
+                    <li>Dal Bukhara with Butter Naan</li>
+                    <li>Shahi Subz Korma</li>
+                    <li>Banarasi Dum Aloo</li>
+                    <li>Tandoori Soya Chaap Tikka</li>
+                    <li>Kadahi Paneer Phagwara Style</li>
+                    <li>Malai Kofta Heritage</li>
+                    <li>Jeera Rice with Yellow Dal Tadka</li>
+                    <li>Stuffed Aloo Paratha with White Butter</li>
+                </ul>
+            </div>
+
+            <div class="menu-box">
+                <h3 class="nonveg-heading"> NON-VEG MENU</h3>
+                <ul>
+                    <li>Butter Chicken</li>
+                    <li>Tandoori Chicken Tikka Platter</li>
+                    <li>Kashmiri Mutton Gravy</li>
+                    <li>Crispy Garlic Butter Prawns</li>
+                    <li>Kadhai Murgh Peshaorri</li>
+                    <li>Mutton Seekh Kebab</li>
+                    <li>Chicken Hakka Noodles with Chilli Chicken</li>
+                    <li>Coorg Style Pork</li>
+                    <li>Bhuna Gosht Lucknowi</li>
+                    <li>Tandoori Fish Amritsari Tikka</li>
+                    <li>Egg Curry Masala with Tandoori Roti</li>
+                </ul>
+            </div>
+
+            <div class="menu-box">
+                <h3 class="drink-heading"> REFRESHMENT DRINKS</h3>
+                <ul>
+                    <li>Freshly Brewed Masala Chai</li>
+                    <li>Signature Mint Mojito</li>
+                    <li>Iced Caramel Macchiato</li>
+                    <li>Fresh Alphonso Mango Shake</li>
+                    <li>Kiwi Basil Lemonade</li>
+                    <li>Classic Cold Coffee with Ice Cream</li>
+                    <li>Sweet & Salted Amritsari Lassi</li>
+                    <li>Fresh Watermelon Mint Juice</li>
+                    <li>Strawberry Banana Smoothie</li>
+                    <li>Diet Coke & Aerated Beverages</li>
+                </ul>
+            </div>
+
+            <div class="menu-box">
+                <h3 class="drink-heading">LUXURY FINE-DINING DISHES</h3>
+                <ul>
+                    <li>Truffle Mushroom Risotto</li>
+                    <li>Pan-Seared Atlantic Salmon</li>
+                    <li>Smoked Paneer Mille-Feuille</li>
+                    <li>Premium Grilled New Zealand Lamb Chops</li>
+                    <li>Exotic Vegetable Lasagna</li>
+                    <li>Lobster Thermidor</li>
+                    <li>Royal Awadhi Murgh Biryani</li>
+                    <li>Slow-Cooked Black Angus Beef Steak</li>
+                    <li>Saffron Infused Seafood Paella</li>
+                    <li>Caviar & Cream Cheese Crostini</li>
+                </ul>
+            </div>
+
+            <div class="menu-box">
+                <h3 class="drink-heading">SIGNATURE PREMIUM BEVERAGES</h3>
+                <ul>
+                    <li>Saffron Infused Almond Chai</li>
+                    <li>Cold-Brewed Hibiscus Elderflower Iced Tea</li>
+                    <li>Smoked Rosemary Mezcalita</li>
+                    <li>Blueberry Lavender Sparkling Water</li>
+                    <li>Gold Flake Cappuccino</li>
+                    <li>Spiced Cranberry Ginger Ale</li>
+                    <li>Matcha Green Tea Latte</li>
+                    <li>Sparkling Apple Cider Elixir</li>
+                    <li>Roasted Hazelnut Hot Chocolate</li>
+                    <li>Egyptian Chamomile Infused Tea</li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="restaurant-images">
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/restaurant.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/dinning.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/prantha.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/salad.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/foods.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/fooditem.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/food.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/nonveg.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/plate.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/luxuryfood.jpg') }}" alt=""></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/drinks.jpg') }}" alt=""></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/wine.jpg') }}" alt=""></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/refreshing.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='image/beer.jpg') }}"></div>
+        </div>
+
+    </div>
+
+    <div class="booking-table">
+
+        <h2>Book a Table</h2>
+
+        {% if message %}
+            <p class="success-msg">{{ message }}</p>
+        {% endif %}
+
+        <form action="/restaurant/book" method="POST">
+
+            <label>Your Name</label>
+            <input type="text" name="customer_name" required>
+
+            <label>Date</label>
+            <input type="date" name="booking_date" required>
+
+            <button type="submit">Submit Reservation</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

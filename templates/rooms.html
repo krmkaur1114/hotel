@@ -1,0 +1,476 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body{
+        background:#fff;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .rooms-hero{
+        display:grid;
+        grid-template-columns: 2fr 1fr;
+        gap:120px;
+        padding:40px;
+        background:#fff;
+        margin-bottom:60px;
+    }
+
+    .hero-gallery{
+        display:grid;
+        grid-template-columns:1.2fr 1fr;
+        gap:12px;
+        height:500px;
+    }
+
+    .big-img img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:12px;
+    }
+
+    .small-imgs{
+        display:grid;
+        grid-template-rows:1fr 1fr;
+        gap:12px;
+    }
+
+    .small-imgs img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:12px;
+    }
+
+    .hero-content{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        padding-left:20px; 
+    }
+
+    .hero-content h1{
+        font-size:45px;
+        color:#0d1b2a;
+        line-height:1.2;
+        margin-bottom:50px;
+    }
+
+    .hero-content p{
+        color:#555;
+        font-size:18px;
+        line-height:1.7;
+        margin-bottom:25px;
+    }
+
+    .check-box{
+        background:#f1f1f1;
+        padding:14px 22px;
+        border-radius:30px;
+        display:inline-flex;
+        gap:15px;
+        width:fit-content;
+        font-size:16px;
+    }
+
+    /* ================= ROOMS ================= */
+
+    .rooms-title{
+        text-align:center;
+        margin-top:70px;
+        margin-bottom:10px;
+        font-size:42px;
+        color:#0d1b2a;
+    }
+
+    .rooms-subtitle{
+        text-align:center;
+        color:#666;
+        margin-bottom:45px;
+        font-size:18px;
+    }
+
+    .rooms-container{
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+        gap:35px;
+        padding:0 40px 20px;
+    }
+
+    .room-box{
+        background:#fff;
+        border-radius:15px;
+        overflow:hidden;
+        box-shadow:0 5px 20px rgba(0,0,0,0.08);
+        transition:0.3s;
+        text-align:center;
+    }
+
+    .room-box:hover{
+        transform:translateY(-8px);
+    }
+
+    .room-img{
+        width:100%;
+        height:230px;
+        object-fit:cover;
+    }
+
+    .room-content{
+        padding:25px;
+    }
+
+    .room-content h3{
+        margin-bottom:10px;
+        color:#0d1b2a;
+        font-size:26px;
+    }
+
+    .room-desc{
+        color:#666;
+        font-size:15px;
+        line-height:1.6;
+        margin-bottom:15px;
+    }
+
+    .features{
+        color:#555;
+        font-size:14px;
+        margin-bottom:18px;
+    }
+
+    .price{
+        font-size:24px;
+        font-weight:bold;
+        color:#0d1b2a;
+        margin-bottom:20px;
+    }
+
+    .book-btn{
+        display:inline-block;
+        background:#242424;
+        color:white;
+        padding:12px 30px;
+        border-radius:30px;
+        text-decoration:none;
+        transition:0.3s;
+    }
+
+    .book-btn:hover{
+        background:#242424;
+    }
+
+    /* ================= ROOM GALLERY  ================= */
+
+    .room-gallery{
+        padding:30px 40px;
+        text-align:center;
+    }
+
+    .gallery-header{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        max-width:1300px;
+        margin:0 auto 30px;
+    }
+
+    .gallery-header h2{
+        color:#0d1b2a;
+        font-size:36px;
+    }
+
+    .gallery-nav-btns{
+        display:flex;
+        gap:12px;
+    }
+
+    .gallery-btn{
+        width:45px;
+        height:45px;
+        border:1px solid #ccc;
+        border-radius:50%;
+        background:#fff;
+        color:#0d1b2a;
+        font-size:20px;
+        cursor:pointer;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        transition:0.3s;
+    }
+
+    .gallery-btn:hover{
+        background:#0d1b2a;
+        color:#fff;
+        border-color:#0d1b2a;
+    }
+
+    .gallery-wrapper{
+        max-width:1300px;
+        margin:0 auto;
+        position:relative;
+    }
+
+    .gallery-slider{
+        display:flex;
+        gap:20px;
+        overflow-x:auto;
+        scroll-behavior:smooth;
+        scrollbar-width:none;
+    }
+
+    .gallery-slider::-webkit-scrollbar{
+        display:none;
+    }
+
+    .gallery-slider img{
+        width:calc((100% - 60px) / 4);
+        height:230px;
+        object-fit:cover;
+        border-radius:15px;
+        flex-shrink:0;
+        transition:0.3s;
+    }
+
+    .gallery-slider img:hover{
+        transform:scale(1.03);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1000px){
+
+        .rooms-hero{
+            grid-template-columns:1fr;
+        }
+
+        .hero-gallery{
+            height:400px;
+        }
+
+        .hero-content h1{
+            font-size:35px;
+        }
+    }
+
+    @media(max-width:768px){
+
+        .rooms-hero{
+            padding:20px;
+        }
+
+        .hero-gallery{
+            grid-template-columns:1fr;
+            height:auto;
+        }
+
+        .small-imgs{
+            grid-template-columns:1fr 1fr;
+            grid-template-rows:auto;
+        }
+
+        .big-img img,
+        .small-imgs img{
+            height:250px;
+        }
+
+        .rooms-container{
+            padding:0 20px 50px;
+        }
+
+        .rooms-title{
+            font-size:34px;
+        }
+
+        .room-gallery{
+            padding:50px 20px;
+        }
+
+        .gallery-slider img{
+            width:280px;
+            height:190px;
+        }
+    }
+</style>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="rooms-hero">
+
+    <div class="hero-gallery">
+
+        <div class="big-img">
+            <img src="{{ url_for('static', filename='image/deluxe.jpg') }}">
+        </div>
+
+        <div class="small-imgs">
+            <img src="{{ url_for('static', filename='image/singlebeds.jpg') }}">
+            <img src="{{ url_for('static', filename='image/almirah.jpg') }}">
+        </div>
+
+    </div>
+
+    <div class="hero-content">
+
+        <h1>
+            Rest and recharge in our chic, contemporary rooms in Phagwara
+        </h1>
+
+        <p>
+            Feel at ease in our relaxing rooms and suites, ideal for
+            business, leisure, or family getaways.
+        </p>
+
+        <div class="check-box">
+            <span><strong>Check-in:</strong> 2:00pm</span>
+            <span>|</span>
+            <span><strong>Check-out:</strong> 12:00pm</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ROOMS SECTION ================= -->
+
+<h1 class="rooms-title">Radisson Hotel Rooms</h1>
+<p class="rooms-subtitle">
+    Welcome! Choose your perfect room stay.
+</p>
+
+<div class="rooms-container">
+
+    <div class="room-box">
+        <img src="{{ url_for('static', filename='image/standard.jpg') }}"
+             class="room-img">
+
+        <div class="room-content">
+            <h3>Standard Room</h3>
+
+            <p class="room-desc">
+                Comfortable room with modern amenities and a relaxing atmosphere.
+            </p>
+            <div class="price">₹4,500 / Night</div>
+
+            <a href="{{ url_for('booking') }}" class="book-btn">
+                Book Now
+            </a>
+        </div>
+    </div>
+
+
+    <div class="room-box">
+        <img src="{{ url_for('static', filename='image/superior.jpg') }}"
+             class="room-img">
+
+        <div class="room-content">
+            <h3>Superior Room</h3>
+
+            <p class="room-desc">
+                Spacious room with elegant interiors and premium comfort.
+            </p>
+
+            <div class="price">₹6,000 / Night</div>
+
+            <a href="{{ url_for('booking') }}" class="book-btn">
+                Book Now
+            </a>
+        </div>
+    </div>
+
+
+    <div class="room-box">
+        <img src="{{ url_for('static', filename='image/deluxe.jpg') }}"
+             class="room-img">
+
+        <div class="room-content">
+            <h3>Deluxe Room</h3>
+
+            <p class="room-desc">
+                Luxurious room with premium furnishings and city views.
+            </p>
+
+            <div class="price">₹8,500 / Night</div>
+
+            <a href="{{ url_for('booking') }}" class="book-btn">
+                Book Now
+            </a>
+        </div>
+    </div>
+
+
+    <div class="room-box">
+        <img src="{{ url_for('static', filename='image/suite.jpg') }}"
+             class="room-img">
+
+        <div class="room-content">
+            <h3>Suite Room</h3>
+
+            <p class="room-desc">
+                Our most luxurious suite with extra space and premium amenities.
+            </p>
+
+            <div class="price">₹12,000 / Night</div>
+
+            <a href="{{ url_for('booking') }}" class="book-btn">
+                Book Now
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= ROOM GALLERY SLIDER ================= -->
+
+<section class="room-gallery">
+
+    <div class="gallery-header">
+        <h2>More Room Experiences</h2>
+
+        <div class="gallery-nav-btns">
+            <button class="gallery-btn" id="prevBtn">&#10094;</button>
+            <button class="gallery-btn" id="nextBtn">&#10095;</button>
+        </div>
+    </div>
+
+    <div class="gallery-wrapper">
+        <div class="gallery-slider" id="gallerySlider">
+
+            <img src="{{ url_for('static', filename='image/singlebeds.jpg') }}" alt="Single Beds">
+            <img src="{{ url_for('static', filename='image/roomsofa.jpg') }}" alt="Room Sofa">
+            <img src="{{ url_for('static', filename='image/almirah.jpg') }}" alt="Almirah">
+            <img src="{{ url_for('static', filename='image/pillow.jpg') }}" alt="Pillow">
+            <img src="{{ url_for('static', filename='image/roomsofa.jpg') }}" alt="Room Sofa">
+            <img src="{{ url_for('static', filename='image/bathroom.jpg') }}" alt="Bathroom">
+            <img src="{{ url_for('static', filename='image/washbasen.jpg') }}" alt="Wash Basin">
+
+        </div>
+    </div>
+
+</section>
+
+
+<script>
+    const slider   = document.getElementById('gallerySlider');
+    const prevBtn  = document.getElementById('prevBtn');
+    const nextBtn  = document.getElementById('nextBtn');
+
+    const scrollAmount = 380;
+
+    nextBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        slider.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+</script>
+
+{% endblock %}
